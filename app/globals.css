@@ -1,0 +1,418 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text: #1e293b;
+  --color-text-secondary: #475569;
+  --color-border: #e2e8f0;
+  --color-primary: #3b7a8c;
+  --color-accent: #e04f33;
+  --color-accent-hover: #c53d23;
+  --color-accent-text: #ffffff;
+  --color-dark: #0d131a;
+  --color-whatsapp: #16a34a;
+  --color-cta-from: #0284c7;
+  --color-cta-to: #2563eb;
+  --font-scale: 1;
+}
+
+[data-contrast='high'] {
+  --color-bg: #000000;
+  --color-surface: #121212;
+  --color-text: #ffffff;
+  --color-text-secondary: #f8fafc;
+  --color-border: #ffffff;
+  --color-accent: #ffd60a;
+  --color-accent-text: #000000;
+  --color-dark: #000000;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+}
+
+[data-text-scale='large'] {
+  --font-scale: 1.22;
+}
+
+body {
+  @apply bg-[var(--color-bg)] font-sans text-[var(--color-text)] antialiased;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+[data-text-scale='large'] body {
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+[data-contrast='high'] :focus-visible {
+  outline: 3px solid #38bdf8;
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-xl border bg-[var(--color-surface)] shadow-sm;
+  }
+
+  .ui-card-dark {
+    @apply rounded-xl border bg-[var(--color-dark)] shadow-lg;
+  }
+}
+
+[data-contrast='high'] .ui-card {
+  border-width: 2px;
+  border-color: #ffffff;
+}
+
+[data-contrast='high'] .ui-card-dark {
+  border-color: #ffffff;
+}
+
+/* ============================================================
+   ANIMASI & INTERAKSI
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(224, 79, 51, 0.22);
+}
+
+/* --- Reveal saat scroll --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Animasi masuk halaman --- */
+.page-enter {
+  animation: page-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* --- Entrance hero (staggered) --- */
+.anim-up {
+  animation: fade-up 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.anim-fade {
+  animation: fade-in 0.9s ease-out both;
+}
+
+/* --- Logo / gambar melayang --- */
+.float-slow {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+/* --- R02: perbesar target sentuh tombol utama (+22%) --- */
+[data-text-scale='large'] a[class*='min-h-[48px]'],
+[data-text-scale='large'] button[class*='min-h-[48px]'] {
+  min-height: 50px;
+}
+
+/* --- R04: perbesar area sentuh & jarak elemen interaktif --- */
+[data-touch='true'] .nav-link,
+[data-touch='true'] .faq-list button {
+  min-height: 48px;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+[data-touch='true'] [data-wa-cta='true'] {
+  min-height: 50px;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+[data-touch='true'] .faq-list > * + * {
+  margin-top: 14px;
+}
+
+[data-touch='true'] nav ul {
+  gap: 1.25rem;
+}
+
+[data-touch='true'] footer ul {
+  row-gap: 0.85rem;
+}
+
+[data-touch='true'] footer a,
+[data-touch='true'] footer li {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* --- R01: kontras tinggi untuk warna hardcoded pada komponen --- */
+[data-contrast='high'] [class*='bg-white'],
+[data-contrast='high'] [class*='bg-[#F8FAFC]'] {
+  background-color: #000000 !important;
+}
+
+[data-contrast='high'] [class*='bg-slate-'],
+[data-contrast='high'] [class*='bg-gray-'] {
+  background-color: #121212 !important;
+}
+
+[data-contrast='high'] [class*='bg-[#0B1118]'],
+[data-contrast='high'] [class*='bg-[#0D131A]'] {
+  background-color: #000000 !important;
+}
+
+[data-contrast='high'] [class~='bg-[#2B7AE4]'] {
+  background-color: #ffd60a !important;
+  border: 2px solid #ffd60a !important;
+}
+
+[data-contrast='high'] [class~='bg-[#2B7AE4]'],
+[data-contrast='high'] [class~='bg-[#2B7AE4]'] * {
+  color: #000000 !important;
+}
+
+[data-contrast='high'] [class~='bg-[#E04F33]'],
+[data-contrast='high'] [class~='bg-[#16A34A]'],
+[data-contrast='high'] [class~='bg-[#22A559]'] {
+  background-color: #ffd60a !important;
+}
+
+[data-contrast='high'] [class~='bg-[#E04F33]'],
+[data-contrast='high'] [class~='bg-[#E04F33]'] *,
+[data-contrast='high'] [class~='bg-[#16A34A]'],
+[data-contrast='high'] [class~='bg-[#16A34A]'] *,
+[data-contrast='high'] [class~='bg-[#22A559]'],
+[data-contrast='high'] [class~='bg-[#22A559]'] * {
+  color: #000000 !important;
+}
+
+[data-contrast='high'] [class*='text-[#1E293B]'],
+[data-contrast='high'] [class*='text-[#0F172A]'],
+[data-contrast='high'] [class*='text-[#0D131A]'],
+[data-contrast='high'] [class*='text-[#334155]'],
+[data-contrast='high'] [class*='text-[#475569]'],
+[data-contrast='high'] [class*='text-slate-'],
+[data-contrast='high'] [class*='text-gray-'],
+[data-contrast='high'] [class*='text-black'] {
+  color: #ffffff !important;
+}
+
+[data-contrast='high'] [class*='text-[#E04F33]'],
+[data-contrast='high'] [class*='text-[#B93B21]'] {
+  color: #ffd60a !important;
+}
+
+[data-contrast='high'] [class~='bg-[#0D131A]'],
+[data-contrast='high'] [class~='bg-[#0B1118]'] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+[data-contrast='high'] [class~='bg-[#0D131A]'] *,
+[data-contrast='high'] [class~='bg-[#0B1118]'] * {
+  color: #ffffff !important;
+}
+
+[data-contrast='high'] [class*='border-[#E04F33]'] {
+  border-color: #ffd60a !important;
+}
+
+[data-contrast='high'] [class*='border-slate-'],
+[data-contrast='high'] [class*='border-[#E2E8F0]'] {
+  border-color: #ffffff !important;
+}
+
+[data-contrast='high'] .order-step-card {
+  border-width: 2px !important;
+  border-color: #ffffff !important;
+}
+
+[data-contrast='high'] [class*='shadow-'] {
+  box-shadow: none !important;
+}
+
+/* --- Underline nav yang beranimasi --- */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #e04f33;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* --- Drawer menu mobile --- */
+.drawer {
+  animation: drawer-in 0.25s ease-out both;
+}
+
+/* --- Glow dekoratif hero --- */
+.hero-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow::before,
+.hero-glow::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(4px);
+}
+
+.hero-glow::before {
+  width: 26rem;
+  height: 26rem;
+  right: -8rem;
+  top: -10rem;
+  background: radial-gradient(circle, rgba(224, 79, 51, 0.16), transparent 68%);
+}
+
+.hero-glow::after {
+  width: 20rem;
+  height: 20rem;
+  left: -6rem;
+  bottom: -9rem;
+  background: radial-gradient(circle, rgba(43, 122, 228, 0.14), transparent 70%);
+}
+
+/* --- Section CTA gelap dengan cahaya lembut --- */
+.cta-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 16rem at 50% 0%, rgba(224, 79, 51, 0.22), transparent 70%),
+    radial-gradient(24rem 12rem at 85% 100%, rgba(43, 122, 228, 0.16), transparent 70%);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-enter,
+  .anim-up,
+  .anim-fade,
+  .float-slow,
+  .drawer {
+    animation: none !important;
+  }
+}
