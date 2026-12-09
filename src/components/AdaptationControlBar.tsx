@@ -81,7 +81,7 @@ export function AdaptationControlBar() {
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {panelOpen ? (
-        <div className="drawer flex max-h-[82vh] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-2xl">
+        <div className="drawer flex w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-2xl">
           <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] px-5 py-4">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E04F33]/10 text-[#E04F33]">
@@ -103,7 +103,7 @@ export function AdaptationControlBar() {
             </button>
           </div>
 
-          <div className="space-y-4 overflow-y-auto px-5 py-4">
+          <div className="space-y-4 px-5 py-4 max-h-[70vh] overflow-y-auto sm:max-h-none">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-text-secondary)]">
                 Mode Eksperimen

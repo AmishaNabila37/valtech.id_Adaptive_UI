@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { Reveal } from '@/src/components/Reveal';
 import { PageInterestTracker } from '@/src/components/PageInterestTracker';
+import { Logo } from '@/src/components/Logo';
 import { WA_LINK } from '@/src/lib/content';
 
 export const metadata: Metadata = {
@@ -116,11 +117,11 @@ export default function ServicesPage() {
               <div className="flex items-center justify-center">
                 <div className="flex h-28 w-full max-w-[260px] items-center justify-center rounded-lg bg-white p-4">
                   <div className="relative h-full w-full">
-                    <Image
+                    <Logo
                       src="/hero.webp"
                       alt="Logo CV. VAL TECH — Technology is Our Future"
                       fill
-                      className="object-contain"
+                      className="object-contain transition duration-300"
                       sizes="260px"
                     />
                   </div>

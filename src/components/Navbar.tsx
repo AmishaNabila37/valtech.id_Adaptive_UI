@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { Logo } from '@/src/components/Logo';
 import { NAV_LINKS } from '@/src/lib/content';
 
 export default function Navbar() {
@@ -42,13 +42,13 @@ export default function Navbar() {
           href="/"
           className="group flex items-center gap-3 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
         >
-          <Image
+          <Logo
             src="/logo header.webp"
             alt="CV. VAL TECH — TECHNOLOGY IS OUR FUTURE"
             width={220}
             height={48}
             priority
-            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12"
+            className="h-10 w-auto object-contain transition duration-300 group-hover:scale-105 sm:h-12"
           />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-xs font-extrabold tracking-wide text-[var(--color-text)] sm:text-sm">CV. VAL TECH</span>

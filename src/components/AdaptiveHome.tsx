@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { useAdaptive } from '@/src/context/AdaptiveContext';
+import { Logo } from '@/src/components/Logo';
 import { CTABanner } from '@/src/components/CTABanner';
 import { FAQAccordion } from '@/src/components/FAQAccordion';
 import { Reveal } from '@/src/components/Reveal';
@@ -34,12 +35,12 @@ function Hero() {
           </div>
 
           <div className="anim-fade md:col-span-5" style={{ animationDelay: '120ms' }}>
-            <div className="float-slow group relative flex h-56 justify-center rounded-2xl bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-500 hover:shadow-[0_18px_50px_rgb(0,0,0,0.14)] sm:h-72 sm:p-8 lg:h-80">
-              <Image
+            <div className="float-slow group relative mx-auto flex h-56 max-w-[360px] justify-center rounded-2xl bg-white p-6 shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-shadow duration-500 hover:shadow-[0_18px_50px_rgb(0,0,0,0.14)] sm:h-72 sm:p-8 lg:h-80">
+              <Logo
                 src="/hero.webp"
                 alt="CV. VAL TECH â€” TECHNOLOGY IS OUR FUTURE"
                 fill
-                className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-contain transition duration-700 group-hover:scale-[1.03]"
                 sizes="33vw"
                 priority
               />

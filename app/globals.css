@@ -269,6 +269,15 @@ html {
   box-shadow: none !important;
 }
 
+/* --- R01: logo berubah hitam putih (teks putih) saat kontras tinggi --- */
+[data-contrast='high'] .adaptive-logo {
+  filter: grayscale(100%) brightness(0) invert(1) !important;
+}
+
+[data-contrast='high'] .adaptive-logo:hover {
+  filter: grayscale(0%) !important;
+}
+
 /* --- Underline nav yang beranimasi --- */
 .nav-link {
   position: relative;

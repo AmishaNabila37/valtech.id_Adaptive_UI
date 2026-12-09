@@ -1,4 +1,6 @@
-import Image from 'next/image';
+'use client';
+
+import { Logo } from '@/src/components/Logo';
 
 import { EMAIL, FOOTER_ADDRESS, SERVICES, WA_LINK, WA_NUMBER } from '@/src/lib/content';
 
@@ -73,12 +75,12 @@ export function Footer() {
       <div className="mx-auto w-full px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="group relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-lg bg-white p-4">
-            <Image
+            <Logo
               src="/logo footer.webp"
               alt="CV. VAL TECH — TECHNOLOGY IS OUR FUTURE"
-              fill
-              className="object-contain transition-transform duration-500 group-hover:scale-105"
-              sizes="144px"
+              width={256}
+              height={64}
+              className="h-60 w-auto object-contain transition duration-500 group-hover:scale-105"
             />
           </div>
 
