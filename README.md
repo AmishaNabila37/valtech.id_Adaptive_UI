@@ -42,8 +42,27 @@ npm run dev
 
 ## Build & Deploy
 
+Proyek ini menggunakan **static export** Next.js (`output: 'export'`) dan harus
+di-deploy sebagai **Cloudflare Pages**, bukan Cloudflare Workers dengan
+`npx wrangler deploy`.
+
+Atur project Cloudflare Pages dengan:
+
+- **Framework preset:** Next.js (Static HTML Export) atau None
+- **Build command:** `npm run build`
+- **Build output directory:** `out`
+- **Root directory:** `/`
+
+Hapus custom deploy command `npx wrangler deploy` jika saat ini diatur di
+project. Perintah tersebut mencoba mengemas aplikasi sebagai Worker melalui
+OpenNext, padahal hasil build proyek ini adalah static export. Setelah
+mengubah pengaturan, jalankan deployment baru.
+
+Untuk memeriksa hasil build secara lokal:
+
 ```bash
 npm run build
 ```
 
-Build menghasilkan output statis di direktori `out/` yang dapat dipublikasikan ke **Cloudflare Pages**.
+Build menghasilkan output statis di direktori `out/`, yang dipublikasikan oleh
+Cloudflare Pages.

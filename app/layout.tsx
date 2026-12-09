@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     default: 'CV. Valtech Indonesia | Technology Is Our Future',
     template: '%s | CV. Valtech Indonesia',
   },
+  icons: {
+    icon: '/logo header.webp',
+  },
   description:
     'Website profil perusahaan CV. Valtech Indonesia — transformasi digital dan pengembangan pengalaman digital.',
 };

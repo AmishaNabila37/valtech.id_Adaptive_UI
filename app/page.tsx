@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import AdaptiveHome from '@/src/components/AdaptiveHome';
 
 export const metadata: Metadata = {
-  title: 'Home',
+  title: {
+    absolute: 'Valtech.id',
+  },
 };
 
 export default function HomePage() {
