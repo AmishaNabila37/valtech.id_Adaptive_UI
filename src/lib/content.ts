@@ -158,13 +158,49 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   body: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'artikel-1',
-    title: 'Artikel 1',
+    title: 'Strategi Konten Digital untuk Bisnis',
     excerpt: 'Strategi konten digital untuk transformasi bisnis CV. Valtech Indonesia.',
-    body: 'Artikel 1 membahas pentingnya strategi konten digital dalam transformasi bisnis, dari perencanaan, desain, pengembangan, hingga pemeliharaan website.',
+    body: 'Konten yang terencana membantu bisnis menjelaskan layanan dan membangun kepercayaan pelanggan. Mulailah dengan memahami kebutuhan audiens, menentukan tujuan setiap halaman, lalu susun informasi yang mudah dipindai dan diperbarui.',
+    image: '/artikel 1.webp',
+    imageAlt: 'Ilustrasi artikel tentang strategi konten digital',
+  },
+  {
+    slug: 'artikel-2',
+    title: 'Mengapa Website Responsif Itu Penting?',
+    excerpt: 'Kenali manfaat pengalaman website yang nyaman di ponsel, tablet, dan desktop.',
+    body: 'Pengunjung mengakses website dari beragam ukuran layar. Tata letak responsif menjaga teks tetap terbaca, tombol mudah digunakan, dan informasi penting tetap mudah ditemukan tanpa harus memperbesar layar.',
+    image: '/pembuatan website.webp',
+    imageAlt: 'Mockup website pada layar desktop dan perangkat seluler',
+  },
+  {
+    slug: 'artikel-3',
+    title: 'Persiapan Sebelum Membuat Website',
+    excerpt: 'Hal-hal yang sebaiknya disiapkan agar proses pembuatan website lebih terarah.',
+    body: 'Sebelum memulai, tentukan tujuan website, siapa pengunjung utamanya, serta tindakan yang ingin mereka lakukan. Siapkan juga identitas brand, materi konten, dan contoh referensi agar tim dapat menyusun kebutuhan dan estimasi dengan lebih jelas.',
+    image: '/kontak.webp',
+    imageAlt: 'Ilustrasi diskusi untuk merencanakan pembuatan website',
+  },
+  {
+    slug: 'artikel-4',
+    title: 'Kebiasaan Dasar Menjaga Keamanan Website',
+    excerpt: 'Langkah sederhana untuk membantu menjaga website tetap aman dan terawat.',
+    body: 'Gunakan kata sandi yang kuat, perbarui CMS dan plugin secara berkala, aktifkan HTTPS, serta simpan backup rutin. Tinjau juga akses pengguna agar hanya pihak yang memerlukan yang dapat mengelola website.',
+    image: '/pemasangan server.webp',
+    imageAlt: 'Rak server sebagai bagian dari infrastruktur website',
+  },
+  {
+    slug: 'artikel-5',
+    title: 'Memilih Fitur yang Tepat untuk Aplikasi Web',
+    excerpt: 'Prioritaskan fitur berdasarkan kebutuhan pengguna dan tujuan bisnis.',
+    body: 'Daftar fitur yang panjang belum tentu membuat aplikasi lebih bermanfaat. Mulai dari alur utama pengguna, pilih fitur yang mendukung tujuan tersebut, lalu evaluasi bersama pengguna sebelum memperluas fungsi aplikasi.',
+    image: '/pengembangan aplikasi web.webp',
+    imageAlt: 'Tampilan aplikasi web dalam pengembangan',
   },
 ];

@@ -165,7 +165,7 @@ html {
   padding-right: 1.75rem;
 }
 
-[data-touch='true'] .faq-list > * + * {
+[data-touch='true'] .faq-list .faq-column > * + * {
   margin-top: 14px;
 }
 

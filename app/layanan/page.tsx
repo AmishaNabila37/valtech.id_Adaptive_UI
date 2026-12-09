@@ -37,15 +37,23 @@ const SERVICES = [
 ];
 
 const ORDER_STEPS = [
-  { label: 'Konsultasi', image: '/hero.webp', imageAlt: 'Logo VAL TECH — Technology is Our Future' },
-  { label: 'Proposal', image: '/hero.webp', imageAlt: 'Logo VAL TECH — Technology is Our Future' },
-  { label: 'Work in Progress', image: '/hero.webp', imageAlt: 'Logo VAL TECH — Technology is Our Future' },
-  { label: 'Feedback', image: '/hero.webp', imageAlt: 'Logo VAL TECH — Technology is Our Future' },
-  { label: 'Finishing', image: '/hero.webp', imageAlt: 'Logo VAL TECH — Technology is Our Future' },
+  { label: 'Konsultasi', image: '/kontak.webp', imageAlt: 'Ilustrasi konsultasi kebutuhan website' },
+  { label: 'Proposal', image: '/pembuatan website.webp', imageAlt: 'Mockup rancangan website untuk proposal' },
+  {
+    label: 'Work in Progress',
+    image: '/pengembangan aplikasi web.webp',
+    imageAlt: 'Tampilan aplikasi web dalam proses pengembangan',
+  },
+  { label: 'Feedback', image: '/website Inbeta.webp', imageAlt: 'Contoh tampilan website untuk ditinjau dan diberi masukan' },
+  {
+    label: 'Finishing',
+    image: '/website PMB ITK.webp',
+    imageAlt: 'Contoh website yang siap diselesaikan',
+  },
   {
     label: 'After Sales Support',
-    image: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=800&q=80',
-    imageAlt: 'Tim bisnis menumpuk tangan bersama di atas meja sebagai simbol dukungan',
+    image: '/pemasangan server.webp',
+    imageAlt: 'Infrastruktur server untuk dukungan dan pemeliharaan website',
   },
 ];
 
@@ -140,35 +148,16 @@ export default function ServicesPage() {
           {ORDER_STEPS.map((step, index) => (
             <Reveal key={step.label} delay={(index % 3) * 100} className="h-full">
               <article className="order-step-card flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white text-center shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
-                {index < 5 ? (
-                  <>
-                    <div className="flex h-40 items-center justify-center p-6">
-                      <div className="relative h-full w-full">
-                        <Image
-                          src={step.image}
-                          alt={step.imageAlt}
-                          fill
-                          className="object-contain"
-                          sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 100vw"
-                        />
-                      </div>
-                    </div>
-                    <p className="pb-5 text-xs font-bold text-[#1E293B]">{step.label}</p>
-                  </>
-                ) : (
-                  <>
-                    <div className="relative h-40 w-full">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={step.image}
-                        alt={step.imageAlt}
-                        className="h-40 w-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-                    <p className="py-4 text-xs font-bold text-[#1E293B]">{step.label}</p>
-                  </>
-                )}
+                <div className="relative h-40 w-full">
+                  <Image
+                    src={step.image}
+                    alt={step.imageAlt}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  />
+                </div>
+                <p className="px-3 py-4 text-xs font-bold text-[#1E293B]">{step.label}</p>
               </article>
             </Reveal>
           ))}
