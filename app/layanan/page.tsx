@@ -115,7 +115,7 @@ export default function ServicesPage() {
           <section className="grid grid-cols-1 items-center gap-6 rounded-xl bg-[#2B7AE4] p-6 shadow-md sm:p-8 md:grid-cols-12 md:p-10">
             <div className="md:col-span-4">
               <div className="flex items-center justify-center">
-                <div className="flex h-28 w-full max-w-[260px] items-center justify-center rounded-lg bg-white p-4">
+                <div className="flex h-28 w-full max-w-[360px] items-center justify-center rounded-lg bg-white p-4">
                   <div className="relative h-full w-full">
                     <Logo
                       src="/hero.webp"

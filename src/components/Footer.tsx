@@ -79,7 +79,7 @@ export function Footer() {
               src="/logo footer.webp"
               alt="CV. VAL TECH — TECHNOLOGY IS OUR FUTURE"
               width={256}
-              height={64}
+              height={70}
               className="h-60 w-auto object-contain transition duration-500 group-hover:scale-105"
             />
           </div>
