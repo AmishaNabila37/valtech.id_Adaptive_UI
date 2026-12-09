@@ -37,23 +37,35 @@ const SERVICES = [
 ];
 
 const ORDER_STEPS = [
-  { label: 'Konsultasi', image: '/kontak.webp', imageAlt: 'Ilustrasi konsultasi kebutuhan website' },
-  { label: 'Proposal', image: '/pembuatan website.webp', imageAlt: 'Mockup rancangan website untuk proposal' },
+  {
+    label: 'Konsultasi',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Tim berdiskusi untuk memahami kebutuhan proyek website',
+  },
+  {
+    label: 'Proposal',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Dokumen dan laptop saat menyusun proposal proyek website',
+  },
   {
     label: 'Work in Progress',
-    image: '/pengembangan aplikasi web.webp',
-    imageAlt: 'Tampilan aplikasi web dalam proses pengembangan',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Tim pengembang bekerja bersama dalam proses pembuatan website',
   },
-  { label: 'Feedback', image: '/website Inbeta.webp', imageAlt: 'Contoh tampilan website untuk ditinjau dan diberi masukan' },
+  {
+    label: 'Feedback',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Tim meninjau hasil pekerjaan dan memberikan masukan',
+  },
   {
     label: 'Finishing',
-    image: '/website PMB ITK.webp',
-    imageAlt: 'Contoh website yang siap diselesaikan',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Tampilan dashboard website yang siap diperiksa sebelum diluncurkan',
   },
   {
     label: 'After Sales Support',
-    image: '/pemasangan server.webp',
-    imageAlt: 'Infrastruktur server untuk dukungan dan pemeliharaan website',
+    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Tim berkolaborasi untuk memberikan dukungan setelah website diluncurkan',
   },
 ];
 
@@ -149,12 +161,12 @@ export default function ServicesPage() {
             <Reveal key={step.label} delay={(index % 3) * 100} className="h-full">
               <article className="order-step-card flex h-full flex-col justify-between overflow-hidden rounded-xl border border-slate-100 bg-white text-center shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
                 <div className="relative h-40 w-full">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={step.image}
                     alt={step.imageAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="h-full w-full object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <p className="px-3 py-4 text-xs font-bold text-[#1E293B]">{step.label}</p>
